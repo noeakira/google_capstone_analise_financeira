@@ -1,0 +1,536 @@
+---
+title: "Análise Financeira - Ano 2024"
+author: "Noelze Lima da Silva"
+date: "`r format(Sys.Date(), '%d/%m/%Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    theme: flatly
+    code_folding: hide
+  pdf_document:
+    toc: true
+  word_document:
+    toc: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE
+)
+# Pacotes necessários
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(lubridate)
+library(tidyr)
+library(scales)
+library(knitr)
+library(kableExtra)
+```
+
+# 1. Introdução
+A análise financeira constitui um instrumento fundamental para o apoio à tomada de decisão nas organizações, pois permite acompanhar a evolução das receitas, das despesas e do fluxo de caixa ao longo do tempo. Em ambientes de elevada incerteza econômica, a capacidade de projetar e monitorar a viabilidade de liquidação financeira torna-se ainda mais relevante, uma vez que o desequilíbrio entre entradas e saídas de caixa pode comprometer a continuidade das operações.
+
+Neste contexto, o presente trabalho tem como foco a análise financeira do ano de 2024 de uma organização, a partir de dados de lançamentos contábeis anonimizados. Utiliza-se a linguagem R e o ambiente RMarkdown como ferramentas de apoio para tratamento de dados, construção de indicadores e elaboração de visualizações gráficas, possibilitando uma visão integrada do comportamento financeiro mensal e trimestral.
+
+A partir dos dados de contas a pagar, contas a receber e fluxo de caixa, busca-se avaliar não apenas o desempenho operacional, mas também a capacidade da empresa em honrar seus compromissos, identificando períodos críticos, necessidade de capital de giro e eventuais oportunidades de melhoria na gestão financeira.
+
+# 2. Objetivos
+## 2.1 Objetivo Geral
+Realizar uma análise financeira do ano de 2024, com base nos registros de lançamentos, contas a pagar e contas a receber, de forma a avaliar o fluxo de caixa e a viabilidade de liquidação financeira da organização ao longo do período.
+
+## 2.2 Objetivos Específicos
+* Analisar as contas a pagar em 2024, identificando o volume de desembolsos por mês e ao longo do ano;
+* Analisar as contas a receber em 2024, evidenciando a evolução das receitas e sua sazonalidade;
+* Construir e avaliar o fluxo de caixa mensal e o saldo acumulado ao longo de 2024, com base em receitas e despesas efetivas;
+* Verificar a viabilidade de liquidação financeira, identificando meses críticos, possíveis períodos de caixa negativo e o resultado anual consolidado;
+* Apresentar gráficos e tabelas que sintetizem a situação financeira e subsidiem recomendações de gestão.
+
+# 3. Metodologia
+A metodologia adotada neste trabalho é de natureza quantitativa e descritiva, baseada na análise de dados secundários extraídos de sistemas internos da organização (anonimizados para fins deste estudo). A implementação foi realizada na linguagem R, utilizando pacotes especializados para manipulação, sumarização e visualização de dados.
+
+As principais etapas metodológicas foram:
+
+*   **Carregamento e preparação dos dados**
+    *   Importação dos arquivos entidades_anon_empresas.csv, lancamento.csv e parcelas_anon.csv;
+    *   Conversão de tipos de dados (por exemplo, códigos numéricos e datas);
+    *   Inspeção da estrutura das tabelas mediante a função glimpse().
+*   **Filtragem dos dados para o ano de 2024**
+    *   Seleção de lançamentos cuja data de registro pertence ao ano de 2024;
+    *   Seleção de parcelas com vencimento em 2024;
+    *   Criação de variáveis auxiliares, como mês, nome do mês e trimestre.
+*   **Cálculo das contas a pagar e a receber**
+    *   Classificação dos lançamentos em contas a pagar (débitos) e contas a receber (créditos), por meio da variável tipo_conta;
+    *   Agregação mensal dos valores de valor para cada tipo de conta;
+    *   Construção de tabelas e gráficos para análise descritiva.
+*   **Construção automática do fluxo de caixa**
+    *   Integração das séries de contas a pagar e a receber em uma estrutura única mensal (fluxo_2024);
+    *   Cálculo do saldo mensal como diferença entre receitas e despesas;
+    *   Cálculo do saldo acumulado ao longo do ano, considerando caixa inicial igual a zero (podendo ser ajustado conforme a realidade da organização).
+*   **Análise de viabilidade financeira**
+    *   Identificação do menor saldo acumulado e respectivo mês crítico;
+    *   Cálculo de totais anuais de receitas e despesas;
+    *   Cálculo da margem líquida e interpretação dos resultados.
+*   **Visualização e síntese dos resultados**
+    *   Elaboração de gráficos de linhas e colunas para demonstrar evolução mensal;
+    *   Tabelas formatadas com destaque para meses com saldos negativos;
+    *   Geração de gráficos adicionais por trimestre e seção de conclusões com recomendações práticas.
+
+A seguir, são apresentados os códigos e resultados obtidos em cada uma dessas etapas.
+
+# 4. Resultados e Discussão
+## 4.1 Carregamento e Preparação dos Dados
+
+```{r carregar_dados}
+# Carregar dados
+entidades  <- read_csv("entidades_anon_empresas.csv", show_col_types = FALSE)
+lancamento <- read_csv("lancamento.csv", show_col_types = FALSE)
+parcelas   <- read_csv("parcelas_anon.csv", show_col_types = FALSE)
+
+# Visualizar estrutura
+glimpse(entidades)
+glimpse(lancamento)
+glimpse(parcelas)
+# Garantir que códigos são numéricos
+lancamento <- lancamento %>%
+  mutate(
+    cod_entidade   = as.numeric(cod_entidade),
+    cod_lancamento = as.numeric(cod_lancamento)
+  )
+
+parcelas <- parcelas %>%
+  mutate(
+    cod_lancamento = as.numeric(cod_lancamento)
+  )
+```
+
+## 4.2 Filtragem para o Ano de 2024
+
+```{r filtrar_2024}
+lancamento_2024 <- lancamento %>%
+  mutate(
+    data_lancamento = as.Date(registro),
+    ano        = year(data_lancamento),
+    mes        = month(data_lancamento),
+    mes_nome   = month(data_lancamento, label = TRUE, abbr = FALSE),
+    trimestre  = quarter(data_lancamento)
+  ) %>%
+  filter(ano == 2024)
+
+# Parcelas 2024 (com base no vencimento)
+parcelas_2024 <- parcelas %>%
+  mutate(
+    data_vencimento = as.Date(vencimento_parcelas),
+    data_pagamento  = as.Date(pagamento),
+    ano_venc        = year(data_vencimento)
+  ) %>%
+  filter(ano_venc == 2024)
+
+cat("Total de lançamentos em 2024:", nrow(lancamento_2024), "\n")
+cat("Total de parcelas em 2024:", nrow(parcelas_2024), "\n")
+```
+
+## 4.3 Análise Global por Mês (Total Movimentado)
+
+```{r total_movimentado, fig.width=10, fig.height=6}
+lancamento_2024 %>%
+  mutate(
+    mes      = month(data_lancamento),
+    mes_nome = month(data_lancamento, label = TRUE, abbr = FALSE)
+  ) %>%
+  group_by(mes, mes_nome) %>%
+  summarise(
+    total = sum(valor, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(mes) %>%
+  ggplot(aes(x = mes_nome, y = total, group = 1)) + 
+  geom_line(size = 1.2, color = "steelblue") +
+  geom_point(size = 3, color = "darkblue") +
+  scale_y_continuous(labels = label_number(
+    prefix = "R$ ", 
+    big.mark = ".", 
+    decimal.mark = ","
+  )) +
+  labs(
+    title = "Total Movimentado por Mês - 2024",
+    x = "Mês",
+    y = "Valor Total (R$)"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## 4.4 Contas a Pagar (Objetivo Específico 1)
+
+```{r contas_pagar, fig.width=10, fig.height=6}
+# Filtrar contas a pagar 2024
+contas_pagar_2024 <- lancamento_2024 %>%
+  filter(tipo_conta == "D") %>%
+  mutate(
+    mes_num = month(data_lancamento),
+    mes = month(data_lancamento, label = TRUE, abbr = TRUE)
+  ) %>%
+  group_by(mes_num, mes) %>%
+  summarise(
+    total_pagar = sum(valor, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(mes_num)
+
+# Exibir tabela
+kable(
+  contas_pagar_2024 %>% select(mes, total_pagar),
+  caption = "Contas a Pagar por Mês - 2024",
+  col.names = c("Mês", "Total a Pagar (R$)"),
+  format.args = list(big.mark = ".", decimal.mark = ",")
+) %>%
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"))
+
+# Exibir gráfico
+ggplot(contas_pagar_2024, aes(x = mes, y = total_pagar)) +
+  geom_col(fill = "firebrick") +
+  geom_text(
+    aes(label = format(total_pagar, big.mark = ".", decimal.mark = ",", nsmall = 0)),
+    vjust = -0.5,
+    size = 3
+  ) +
+  scale_y_continuous(
+    labels = label_number(prefix = "R$ ", big.mark = ".", decimal.mark = ",")
+  ) +
+  labs(
+    title = "Contas a Pagar por Mês - 2024",
+    x = "Mês",
+    y = "Total a Pagar (R$)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 13),
+    axis.text.x = element_text(angle = 0, hjust = 0.5)
+  )
+```
+
+## 4.5 Contas a Receber (Objetivo Específico 2)
+
+```{r contas_receber, fig.width=10, fig.height=6}
+# Filtrar contas a receber 2024
+contas_receber_2024 <- lancamento_2024 %>%
+  filter(tipo_conta == "C") %>%
+  mutate(
+    mes_num = month(data_lancamento),
+    mes = month(data_lancamento, label = TRUE, abbr = TRUE)
+  ) %>%
+  group_by(mes_num, mes) %>%
+  summarise(
+    total_receber = sum(valor, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  arrange(mes_num)
+
+# Exibir tabela
+kable(
+  contas_receber_2024 %>% select(mes, total_receber),
+  caption = "Contas a Receber por Mês - 2024",
+  col.names = c("Mês", "Total a Receber (R$)"),
+  format.args = list(big.mark = ".", decimal.mark = ",")
+) %>%
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"))
+
+# Exibir gráfico
+ggplot(contas_receber_2024, aes(x = mes, y = total_receber)) +
+  geom_col(fill = "darkgreen") +
+  geom_text(
+    aes(label = format(total_receber, big.mark = ".", decimal.mark = ",", nsmall = 0)),
+    vjust = -0.5,
+    size = 3
+  ) +
+  scale_y_continuous(
+    labels = label_number(prefix = "R$ ", big.mark = ".", decimal.mark = ",")
+  ) +
+  labs(
+    title = "Contas a Receber por Mês - 2024",
+    x = "Mês",
+    y = "Total a Receber (R$)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 13),
+    axis.text.x = element_text(angle = 0, hjust = 0.5)
+  )
+```
+
+## 4.6 Fluxo de Caixa (Objetivo Específico 3)
+
+```{r fluxo_caixa}
+# Criar dataframe base com todos os 12 meses
+meses_completos <- data.frame(
+  mes_num = 1:12,
+  mes = factor(
+    c("jan", "fev", "mar", "abr", "mai", "jun",
+      "jul", "ago", "set", "out", "nov", "dez"),
+    levels = c("jan", "fev", "mar", "abr", "mai", "jun",
+               "jul", "ago", "set", "out", "nov", "dez")
+  )
+)
+
+# Juntar receitas e despesas
+fluxo_2024 <- meses_completos %>%
+  left_join(
+    contas_receber_2024 %>% select(mes_num, total_receber),
+    by = "mes_num"
+  ) %>%
+  left_join(
+    contas_pagar_2024 %>% select(mes_num, total_pagar),
+    by = "mes_num"
+  ) %>%
+  mutate(
+    total_receber = replace_na(total_receber, 0),
+    total_pagar   = replace_na(total_pagar, 0),
+    saldo         = total_receber - total_pagar,
+    saldo_acumulado = cumsum(saldo)
+  ) %>%
+  select(mes, total_receber, total_pagar, saldo, saldo_acumulado)
+
+# Exibir tabela
+kable(
+  fluxo_2024,
+  caption = "Fluxo de Caixa Calculado Automaticamente - 2024",
+  format.args = list(big.mark = ".", decimal.mark = ",", nsmall = 2)
+) %>%
+  kable_styling(
+    full_width = FALSE, 
+    bootstrap_options = c("striped", "hover", "condensed")
+  ) %>%
+    row_spec(which(fluxo_2024$`Resultado Mensal (R$)` < 0), bold = TRUE, color = "white", background = "#EF5350") %>%
+  row_spec(which(fluxo_2024$`Caixa Acumulado (R$)` < 0), bold = TRUE, color = "white", background = "#D32F2F")
+```
+
+## 4.7 Viabilidade de Liquidação Financeira (Objetivo Específico 4)
+
+```{r viabilidade_financeira}
+min_saldo   <- min(fluxo_2024$saldo_acumulado)
+max_saldo   <- max(fluxo_2024$saldo_acumulado)
+saldo_final <- tail(fluxo_2024$saldo_acumulado, 1)
+
+cat("   ANÁLISE DE VIABILIDADE FINANCEIRA - 2024    \n")
+
+if (min_saldo < 0) {
+  cat("⚠️  ALERTA: A empresa em algum momento fica com caixa NEGATIVO.\n\n")
+  cat("   📉 Menor saldo acumulado: R$",
+      format(min_saldo, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+
+  mes_critico <- fluxo_2024 %>%
+    filter(saldo_acumulado == min_saldo) %>%
+    pull(mes)
+
+  cat("   📅 Mês crítico:", as.character(mes_critico), "\n\n")
+  cat("   ⚡ RECOMENDAÇÃO: Necessário buscar capital de giro ou\n")
+  cat("      renegociar prazos de pagamento para este período.\n\n")
+} else {
+  cat("✅ POSITIVO: A empresa mantém caixa POSITIVO durante todo o ano.\n\n")
+}
+
+cat("📊 Resumo do Fluxo de Caixa:\n")
+cat("   • Maior saldo acumulado: R$", 
+    format(max_saldo, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+cat("   • Menor saldo acumulado: R$", 
+    format(min_saldo, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+cat("   • Saldo final (dezembro): R$", 
+    format(saldo_final, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n\n")
+
+# Totais anuais
+total_receitas_ano <- sum(fluxo_2024$total_receber)
+total_despesas_ano <- sum(fluxo_2024$total_pagar)
+resultado_ano      <- total_receitas_ano - total_despesas_ano
+margem             <- (resultado_ano / total_receitas_ano) * 100
+
+cat("💰 Totais Anuais:\n")
+cat("   • Total de Receitas: R$", 
+    format(total_receitas_ano, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+cat("   • Total de Despesas: R$", 
+    format(total_despesas_ano, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+cat("   • Resultado do Ano: R$", 
+    format(resultado_ano, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n\n")
+
+cat("📈 Margem Líquida: ", round(margem, 2), "%\n\n")
+```
+
+## 4.8 Gráfico Integrado – Fluxo de Caixa e Viabilidade
+
+```{r grafico_integrado, fig.width=12, fig.height=7}
+fluxo_long <- fluxo_2024 %>%
+  select(mes, total_receber, total_pagar, saldo_acumulado) %>%
+  pivot_longer(
+    cols = c(total_receber, total_pagar),
+    names_to = "tipo",
+    values_to = "valor"
+  ) %>%
+  mutate(
+    tipo_label = case_when(
+      tipo == "total_receber" ~ "Receita",
+      tipo == "total_pagar"   ~ "Despesa"
+    ),
+    valor_abs = abs(valor)
+  )
+
+ggplot() +
+  geom_col(
+    data = fluxo_long,
+    aes(x = mes, y = valor_abs, fill = tipo_label),
+    position = position_dodge(width = 0.8),
+    width = 0.7
+  ) +
+  geom_line(
+    data = fluxo_2024,
+    aes(x = mes, y = saldo_acumulado, group = 1, color = "Saldo Acumulado"),
+    linewidth = 1.3
+  ) +
+  geom_point(
+    data = fluxo_2024,
+    aes(x = mes, y = saldo_acumulado, color = "Saldo Acumulado"),
+    size = 3
+  ) +
+  geom_text(
+    data = fluxo_2024,
+    aes(x = mes, y = saldo_acumulado, 
+        label = format(round(saldo_acumulado, 0), big.mark = ".", decimal.mark = ",")),
+    vjust = -1, size = 3, color = "black", fontface = "bold"
+  ) +
+  scale_fill_manual(
+    values = c("Receita" = "#66BB6A", "Despesa" = "#EF5350"),
+    name = ""
+  ) +
+  scale_color_manual(
+    values = c("Saldo Acumulado" = "black"),
+    name = ""
+  ) +
+  scale_y_continuous(
+    labels = label_number(big.mark = ".", decimal.mark = ","),
+    expand = expansion(mult = c(0.1, 0.15))
+  ) +
+  geom_hline(yintercept = 0, linetype = "solid", color = "black", linewidth = 0.4) +
+  labs(
+    title = "Fluxo de Caixa e Viabilidade Financeira - 2024",
+    subtitle = "Receitas, Despesas e Evolução do Saldo Acumulado",
+    x = NULL,
+    y = "Valores (R$)"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    plot.title = element_text(hjust = 0, face = "bold", size = 14, margin = margin(b = 5)),
+    plot.subtitle = element_text(hjust = 0, size = 11, color = "gray40", margin = margin(b = 15)),
+    legend.position = "bottom",
+    legend.direction = "horizontal",
+    legend.text = element_text(size = 10),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.y = element_line(color = "gray85", linewidth = 0.3),
+    axis.text.x = element_text(angle = 0, hjust = 0.5, size = 10),
+    axis.text.y = element_text(size = 9)
+  )
+```
+
+## 4.9 Análise Complementar por Trimestre
+
+```{r analise_trimestral, fig.width=10, fig.height=6}
+fluxo_trimestral <- lancamento_2024 %>%
+  mutate(
+    trimestre = paste0("T", quarter(data_lancamento))
+  ) %>%
+  group_by(trimestre, tipo_conta) %>%
+  summarise(
+    total = sum(valor, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  pivot_wider(
+    names_from = tipo_conta,
+    values_from = total,
+    values_fill = 0
+  ) %>%
+  rename(
+    Receitas = C,
+    Despesas = D
+  ) %>%
+  mutate(
+    Saldo = Receitas - Despesas
+  )
+
+kable(
+  fluxo_trimestral,
+  caption = "Análise Trimestral - 2024",
+  format.args = list(big.mark = ".", decimal.mark = ",", nsmall = 2)
+) %>%
+  kable_styling(full_width = FALSE, bootstrap_options = c("striped", "hover"))
+
+fluxo_trimestral %>%
+  pivot_longer(
+    cols = c(Receitas, Despesas),
+    names_to = "tipo",
+    values_to = "valor"
+  ) %>%
+  ggplot(aes(x = trimestre, y = valor, fill = tipo)) +
+  geom_col(position = "dodge", width = 0.7) +
+  scale_fill_manual(
+    values = c("Receitas" = "#66BB6A", "Despesas" = "#EF5350")
+  ) +
+  scale_y_continuous(
+    labels = label_number(prefix = "R$ ", big.mark = ".", decimal.mark = ",")
+  ) +
+  labs(
+    title = "Análise Trimestral - 2024",
+    x = "Trimestre",
+    y = "Valor (R$)",
+    fill = ""
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = "bold", size = 13),
+    legend.position = "bottom"
+  )
+```
+
+## 4.10 Conclusões e Recomendações
+
+```{r conclusoes}
+meses_negativos <- fluxo_2024 %>%
+  filter(saldo < 0) %>%
+  pull(mes)
+
+if (length(meses_negativos) > 0) {
+  cat("⚠️  Meses com fluxo de caixa líquido mensal negativo:", paste(meses_negativos, collapse = ", "), "\n\n")
+}
+
+media_receitas <- mean(fluxo_2024$total_receber)
+media_despesas <- mean(fluxo_2024$total_pagar)
+
+cat("📊 Médias Mensais:\n")
+cat("   • Receita média mensal: R$", 
+    format(media_receitas, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+cat("   • Despesa média mensal: R$", 
+    format(media_despesas, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n")
+cat("   • Saldo médio mensal: R$", 
+    format(media_receitas - media_despesas, big.mark = ".", decimal.mark = ",", nsmall = 2), "\n\n")
+
+cat("💡 Recomendações:\n")
+if (min_saldo < 0) {
+  cat("   1. Estabelecer reserva de emergência para cobrir períodos críticos.\n")
+  cat("   2. Renegociar prazos de pagamento com fornecedores.\n")
+  cat("   3. Planejar antecipação de recebíveis nos meses mais críticos.\n")
+} else {
+  cat("   1. Manter a disciplina financeira atual.\n")
+  cat("   2. Avaliar investimentos para o excedente de caixa.\n")
+  cat("   3. Explorar oportunidades de expansão com base na folga de caixa.\n")
+}
+```
+
+# 5. Conclusão e Considerações Finais
+Do ponto de vista dos objetivos propostos, o estudo permitiu:
+
+*   Identificar o comportamento das contas a pagar e das contas a receber ao longo de 2024, evidenciando meses com maiores concentrações de desembolsos e recebimentos;
+*   Construir o fluxo de caixa mensal e o saldo acumulado, possibilitando acompanhar a trajetória financeira e a sazonalidade das movimentações;
+*   Avaliar a viabilidade de liquidação financeira, por meio da observação do saldo acumulado, da identificação de meses críticos e do cálculo do resultado anual;
+*   Derivar indicadores sintéticos, como resultado do ano e margem líquida, que fornecem uma visão consolidada da performance financeira.

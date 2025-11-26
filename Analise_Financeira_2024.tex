@@ -1,0 +1,1241 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabu}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Análise Financeira - Ano 2024},
+  pdfauthor={Noelze Lima da Silva},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Análise Financeira - Ano 2024}
+\author{Noelze Lima da Silva}
+\date{26/11/2025}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{1. Introdução}\label{introduuxe7uxe3o}
+
+A análise financeira constitui um instrumento fundamental para o apoio à
+tomada de decisão nas organizações, pois permite acompanhar a evolução
+das receitas, das despesas e do fluxo de caixa ao longo do tempo. Em
+ambientes de elevada incerteza econômica, a capacidade de projetar e
+monitorar a viabilidade de liquidação financeira torna-se ainda mais
+relevante, uma vez que o desequilíbrio entre entradas e saídas de caixa
+pode comprometer a continuidade das operações.
+
+Neste contexto, o presente trabalho tem como foco a análise financeira
+do ano de 2024 de uma organização, a partir de dados de lançamentos
+contábeis anonimizados. Utiliza-se a linguagem R e o ambiente RMarkdown
+como ferramentas de apoio para tratamento de dados, construção de
+indicadores e elaboração de visualizações gráficas, possibilitando uma
+visão integrada do comportamento financeiro mensal e trimestral.
+
+A partir dos dados de contas a pagar, contas a receber e fluxo de caixa,
+busca-se avaliar não apenas o desempenho operacional, mas também a
+capacidade da empresa em honrar seus compromissos, identificando
+períodos críticos, necessidade de capital de giro e eventuais
+oportunidades de melhoria na gestão financeira.
+
+\section{2. Objetivos}\label{objetivos}
+
+\subsection{2.1 Objetivo Geral}\label{objetivo-geral}
+
+Realizar uma análise financeira do ano de 2024, com base nos registros
+de lançamentos, contas a pagar e contas a receber, de forma a avaliar o
+fluxo de caixa e a viabilidade de liquidação financeira da organização
+ao longo do período.
+
+\subsection{2.2 Objetivos Específicos}\label{objetivos-especuxedficos}
+
+\begin{itemize}
+\tightlist
+\item
+  Analisar as contas a pagar em 2024, identificando o volume de
+  desembolsos por mês e ao longo do ano;
+\item
+  Analisar as contas a receber em 2024, evidenciando a evolução das
+  receitas e sua sazonalidade;
+\item
+  Construir e avaliar o fluxo de caixa mensal e o saldo acumulado ao
+  longo de 2024, com base em receitas e despesas efetivas;
+\item
+  Verificar a viabilidade de liquidação financeira, identificando meses
+  críticos, possíveis períodos de caixa negativo e o resultado anual
+  consolidado;
+\item
+  Apresentar gráficos e tabelas que sintetizem a situação financeira e
+  subsidiem recomendações de gestão.
+\end{itemize}
+
+\section{3. Metodologia}\label{metodologia}
+
+A metodologia adotada neste trabalho é de natureza quantitativa e
+descritiva, baseada na análise de dados secundários extraídos de
+sistemas internos da organização (anonimizados para fins deste estudo).
+A implementação foi realizada na linguagem R, utilizando pacotes
+especializados para manipulação, sumarização e visualização de dados.
+
+As principais etapas metodológicas foram:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Carregamento e preparação dos dados}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Importação dos arquivos entidades\_anon\_empresas.csv,
+    lancamento.csv e parcelas\_anon.csv;
+  \item
+    Conversão de tipos de dados (por exemplo, códigos numéricos e
+    datas);
+  \item
+    Inspeção da estrutura das tabelas mediante a função glimpse().
+  \end{itemize}
+\item
+  \textbf{Filtragem dos dados para o ano de 2024}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Seleção de lançamentos cuja data de registro pertence ao ano de
+    2024;
+  \item
+    Seleção de parcelas com vencimento em 2024;
+  \item
+    Criação de variáveis auxiliares, como mês, nome do mês e trimestre.
+  \end{itemize}
+\item
+  \textbf{Cálculo das contas a pagar e a receber}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Classificação dos lançamentos em contas a pagar (débitos) e contas a
+    receber (créditos), por meio da variável tipo\_conta;
+  \item
+    Agregação mensal dos valores de valor para cada tipo de conta;
+  \item
+    Construção de tabelas e gráficos para análise descritiva.
+  \end{itemize}
+\item
+  \textbf{Construção automática do fluxo de caixa}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Integração das séries de contas a pagar e a receber em uma estrutura
+    única mensal (fluxo\_2024);
+  \item
+    Cálculo do saldo mensal como diferença entre receitas e despesas;
+  \item
+    Cálculo do saldo acumulado ao longo do ano, considerando caixa
+    inicial igual a zero (podendo ser ajustado conforme a realidade da
+    organização).
+  \end{itemize}
+\item
+  \textbf{Análise de viabilidade financeira}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Identificação do menor saldo acumulado e respectivo mês crítico;
+  \item
+    Cálculo de totais anuais de receitas e despesas;
+  \item
+    Cálculo da margem líquida e interpretação dos resultados.
+  \end{itemize}
+\item
+  \textbf{Visualização e síntese dos resultados}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Elaboração de gráficos de linhas e colunas para demonstrar evolução
+    mensal;
+  \item
+    Tabelas formatadas com destaque para meses com saldos negativos;
+  \item
+    Geração de gráficos adicionais por trimestre e seção de conclusões
+    com recomendações práticas.
+  \end{itemize}
+\end{itemize}
+
+A seguir, são apresentados os códigos e resultados obtidos em cada uma
+dessas etapas.
+
+\section{4. Resultados e Discussão}\label{resultados-e-discussuxe3o}
+
+\subsection{4.1 Carregamento e Preparação dos
+Dados}\label{carregamento-e-preparauxe7uxe3o-dos-dados}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Carregar dados}
+\NormalTok{entidades  }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"entidades\_anon\_empresas.csv"}\NormalTok{, }\AttributeTok{show\_col\_types =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{lancamento }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"lancamento.csv"}\NormalTok{, }\AttributeTok{show\_col\_types =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{parcelas   }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"parcelas\_anon.csv"}\NormalTok{, }\AttributeTok{show\_col\_types =} \ConstantTok{FALSE}\NormalTok{)}
+
+\CommentTok{\# Visualizar estrutura}
+\FunctionTok{glimpse}\NormalTok{(entidades)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 48,010
+## Columns: 88
+## $ id_entidade                           <chr> "14694", "14694", "14655", "4600~
+## $ id_empresa                            <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nm_entidade                           <chr> "Pessoa_0001", "Pessoa_0001", "P~
+## $ nome_responsavel                      <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ e_mail_responsavel                    <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nm_fantasia                           <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_identidade                         <chr> "90000.047", "90000.047", "12345~
+## $ nr_inscricao_estadual                 <chr> "ISENTO", "ISENTO", "ISENTO", NA~
+## $ nr_telefone                           <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_fax                                <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_link_website                       <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_observacao                         <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ tp_pessoa                             <chr> "F", "F", "F", NA, NA, NA, NA, N~
+## $ in_lista_negra                        <chr> "LIMITE", "LIMITE", "LIMITE", NA~
+## $ in_ativo                              <chr> "S", "S", "S", NA, NA, NA, NA, N~
+## $ dt_cadastro                           <dttm> 2020-10-27 00:18:41, 2020-10-27~
+## $ nr_cpf_cnpj                           <chr> "000.000.000-01", "000.000.000-0~
+## $ cd_externo                            <chr> "14694", "14694", "14655", NA, N~
+## $ dt_nascimento_fundacao                <date> NA, NA, NA, NA, NA, NA, NA, NA,~
+## $ nr_celular                            <chr> "79.9000-0000", "79.9000-0000", ~
+## $ vl_renda_mensal                       <dbl> 0, 0, 0, NA, NA, NA, NA, NA, NA,~
+## $ vl_limite_credito                     <dbl> 0, 0, 0, NA, NA, NA, NA, NA, NA,~
+## $ vl_saldo_compra                       <dbl> 0.00, 0.00, 0.00, NA, NA, NA, NA~
+## $ in_isento_insc_est                    <chr> "S", "S", "S", NA, NA, NA, NA, N~
+## $ in_orgao_publico                      <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ dt_liberacao_credito                  <date> NA, NA, NA, NA, NA, NA, NA, NA,~
+## $ dt_vencimento_limite_credito          <date> NA, NA, NA, NA, NA, NA, NA, NA,~
+## $ id_classificacao_cliente              <dbl> 1, 1, 1, NA, NA, NA, NA, NA, NA,~
+## $ tipo_orgao_publico                    <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_inscricao_municipal                <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ id_funcionario_cadastro               <dbl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_validar_cadastro                   <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ nm_usuario_validacao                  <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ vl_comissao                           <dbl> 0, 0, 0, NA, NA, NA, NA, NA, NA,~
+## $ in_spc                                <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ in_isenta_icms                        <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ in_isento_substituicao_tributaria     <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_email_boleto                       <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ id_entidade_vendedor_pai              <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_cpf_cnpj_download_xml              <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_dados_pedido_compra_nfe            <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ tp_preco_venda                        <chr> "AM", "AM", "AM", NA, NA, NA, NA~
+## $ in_cobrar_icmsst_venda                <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ ds_profissao                          <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_filiacao_pai                       <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_filiacao_mae                       <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_integracao                         <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_nao_gera_credito_icms              <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ in_diabetico                          <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ tempo_atendimento                     <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ qtde_dias_validade_atualizacao_mobile <dbl> 0, 0, 0, NA, NA, NA, NA, NA, NA,~
+## $ id_entidade_vendedor_mobile           <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ dt_ultima_avaliacao_credito           <dttm> 2025-04-24 06:42:19, 2025-04-24~
+## $ tp_estado_civil                       <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_orgao_expedidor                    <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ tp_sexo                               <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ ds_ramo_atividade                     <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nm_funcionario_cadastro               <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_nfe_valor_liquido                  <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ in_usar_endereco_pedido_nota_boleto   <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ in_pode_receber_boleto                <chr> "S", "S", "S", NA, NA, NA, NA, N~
+## $ vl_limite_emissao_boleto              <dbl> 0, 0, 0, NA, NA, NA, NA, NA, NA,~
+## $ id_estrangeiro                        <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ dt_negativado                         <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_negativado                         <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ ds_observacao_negativado              <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nm_usuario_registro_negativado        <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ cd_conta_contabilidade                <dbl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ dt_registro_ultima_atualizacao        <dttm> 2025-04-24 06:42:19, 2025-04-24~
+## $ nr_celular_whatsapp                   <chr> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ tp_desoneracao_icms                   <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_suframa                            <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ tp_calculo_st                         <chr> "REVENDA", "REVENDA", "REVENDA",~
+## $ in_sem_restricao_credito              <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ in_cnpj_autorizado_nfe                <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ radius_login_old                      <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ radius_senha_old                      <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_valor_liquido_nfse                 <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ dt_cancelamento_sig                   <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_status_sig                         <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_crc_sped                           <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_revisao_informacoes_fiscais        <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ id_forma_pagamento_b2b                <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ nr_cpf_sped                           <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ hash_ecommerce                        <chr> "604069b23ad55e5b3bde0a45cacb809~
+## $ cd_ecommerce                          <lgl> NA, NA, NA, NA, NA, NA, NA, NA, ~
+## $ in_liberar_produtos_b2b_old           <chr> "N", "N", "N", NA, NA, NA, NA, N~
+## $ `in_nivel_liberacao_totvs;;;;;;`      <chr> ";;;;;;", ";;;;;;", ";;;;;;", NA~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{glimpse}\NormalTok{(lancamento)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 138,111
+## Columns: 12
+## $ cod_lancamento <dbl> 1295494, 1294874, 1294101, 1294102, 1294103, 1294112, 1~
+## $ cod_entidade   <dbl> 33959, 15724, 33959, 2651, 2651, 3138, 2651, 10, 2651, ~
+## $ registro       <date> 2024-04-19, 2024-04-18, 2024-04-17, 2024-04-17, 2024-0~
+## $ lancamento     <date> 2024-04-19, 2024-04-18, 2024-04-17, 2024-04-17, 2024-0~
+## $ conta          <chr> "Transferências de mercadoria", "Receita de Venda", "Tr~
+## $ tipo_conta     <chr> "D", "C", "D", "C", "C", "C", "C", "C", "D", "C", "D", ~
+## $ nivel1         <chr> "Custo Variavel", "Receita", "Custo Variavel", "Receita~
+## $ nivel2         <chr> "Fornecedores", "Operacional", "Fornecedores", "Operaci~
+## $ id_documento   <chr> "1682669", "687680", "1680896", "1681120", "1681122", "~
+## $ valor          <dbl> 409.54, 393.60, 19556.12, 165.97, 105.46, 11.72, 409.54~
+## $ documento      <chr> "Nota Fiscal", "Pedido Venda", "Nota Fiscal", "Nota Fis~
+## $ origem         <chr> "sistema", "sistema", "sistema", "sistema", "sistema", ~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{glimpse}\NormalTok{(parcelas)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 1,161,332
+## Columns: 9
+## $ cod_parcela         <dbl> 343497, 363046, 372452, 343570, 343571, 343572, 34~
+## $ cod_lancamento      <dbl> 307267, 320293, 333129, 307338, 307339, 307340, 30~
+## $ vencimento_parcelas <date> 2017-07-06, 2017-09-20, 2017-09-04, 2017-07-06, 2~
+## $ pagamento_parcela   <date> 2017-07-06, 2017-08-18, 2017-09-04, 2017-07-06, 2~
+## $ valor_parcela       <dbl> 239.99, 100.00, 14.00, 10.05, 13.46, 6.25, 11.55, ~
+## $ valor_pago_parcela  <dbl> 239.99, 100.00, 14.00, 10.05, 13.46, 6.25, 11.55, ~
+## $ pago                <chr> "SIM", "SIM", "SIM", "SIM", "SIM", "SIM", "SIM", "~
+## $ pagamento           <date> 2017-07-07, 2017-08-18, 2017-09-04, 2017-07-06, 2~
+## $ dt_registro         <date> 2017-07-06, 2017-08-16, 2017-09-04, 2017-07-06, 2~
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Garantir que códigos são numéricos}
+\NormalTok{lancamento }\OtherTok{\textless{}{-}}\NormalTok{ lancamento }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{cod\_entidade   =} \FunctionTok{as.numeric}\NormalTok{(cod\_entidade),}
+    \AttributeTok{cod\_lancamento =} \FunctionTok{as.numeric}\NormalTok{(cod\_lancamento)}
+\NormalTok{  )}
+
+\NormalTok{parcelas }\OtherTok{\textless{}{-}}\NormalTok{ parcelas }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{cod\_lancamento =} \FunctionTok{as.numeric}\NormalTok{(cod\_lancamento)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{4.2 Filtragem para o Ano de
+2024}\label{filtragem-para-o-ano-de-2024}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# IMPORTANTE:}
+\CommentTok{\# Ajuste o nome da coluna de data conforme sua base.}
+\CommentTok{\# Aqui estou assumindo que a coluna com a data é \textquotesingle{}registro\textquotesingle{}.}
+\CommentTok{\# Se o nome correto for outro (ex.: \textquotesingle{}data\textquotesingle{}, \textquotesingle{}dt\_lancamento\textquotesingle{}), troque abaixo.}
+
+\NormalTok{lancamento\_2024 }\OtherTok{\textless{}{-}}\NormalTok{ lancamento }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{data\_lancamento =} \FunctionTok{as.Date}\NormalTok{(registro),}
+    \AttributeTok{ano        =} \FunctionTok{year}\NormalTok{(data\_lancamento),}
+    \AttributeTok{mes        =} \FunctionTok{month}\NormalTok{(data\_lancamento),}
+    \AttributeTok{mes\_nome   =} \FunctionTok{month}\NormalTok{(data\_lancamento, }\AttributeTok{label =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{abbr =} \ConstantTok{FALSE}\NormalTok{),}
+    \AttributeTok{trimestre  =} \FunctionTok{quarter}\NormalTok{(data\_lancamento)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(ano }\SpecialCharTok{==} \DecValTok{2024}\NormalTok{)}
+
+\CommentTok{\# Parcelas 2024 (com base no vencimento)}
+\NormalTok{parcelas\_2024 }\OtherTok{\textless{}{-}}\NormalTok{ parcelas }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{data\_vencimento =} \FunctionTok{as.Date}\NormalTok{(vencimento\_parcelas),}
+    \AttributeTok{data\_pagamento  =} \FunctionTok{as.Date}\NormalTok{(pagamento),}
+    \AttributeTok{ano\_venc        =} \FunctionTok{year}\NormalTok{(data\_vencimento)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(ano\_venc }\SpecialCharTok{==} \DecValTok{2024}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Total de lançamentos em 2024:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(lancamento\_2024), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Total de lançamentos em 2024: 137899
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Total de parcelas em 2024:"}\NormalTok{, }\FunctionTok{nrow}\NormalTok{(parcelas\_2024), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Total de parcelas em 2024: 161371
+\end{verbatim}
+
+\subsection{4.3 Análise Global por Mês (Total
+Movimentado)}\label{anuxe1lise-global-por-muxeas-total-movimentado}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lancamento\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{mes      =} \FunctionTok{month}\NormalTok{(data\_lancamento),}
+    \AttributeTok{mes\_nome =} \FunctionTok{month}\NormalTok{(data\_lancamento, }\AttributeTok{label =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{abbr =} \ConstantTok{FALSE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(mes, mes\_nome) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{total =} \FunctionTok{sum}\NormalTok{(valor, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(mes) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes\_nome, }\AttributeTok{y =}\NormalTok{ total, }\AttributeTok{group =} \DecValTok{1}\NormalTok{)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{size =} \FloatTok{1.2}\NormalTok{, }\AttributeTok{color =} \StringTok{"steelblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{color =} \StringTok{"darkblue"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}\AttributeTok{labels =} \FunctionTok{label\_number}\NormalTok{(}
+    \AttributeTok{prefix =} \StringTok{"R$ "}\NormalTok{, }
+    \AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }
+    \AttributeTok{decimal.mark =} \StringTok{","}
+\NormalTok{  )) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Total Movimentado por Mês {-} 2024"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Mês"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Valor Total (R$)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{angle =} \DecValTok{45}\NormalTok{, }\AttributeTok{hjust =} \DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Analise_Financeira_2024_files/figure-latex/total_movimentado-1.pdf}}
+
+\subsection{4.4 Contas a Pagar (Objetivo Específico
+1)}\label{contas-a-pagar-objetivo-especuxedfico-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Filtrar contas a pagar 2024}
+\NormalTok{contas\_pagar\_2024 }\OtherTok{\textless{}{-}}\NormalTok{ lancamento\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(tipo\_conta }\SpecialCharTok{==} \StringTok{"D"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{mes\_num =} \FunctionTok{month}\NormalTok{(data\_lancamento),}
+    \AttributeTok{mes =} \FunctionTok{month}\NormalTok{(data\_lancamento, }\AttributeTok{label =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{abbr =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(mes\_num, mes) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{total\_pagar =} \FunctionTok{sum}\NormalTok{(valor, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(mes\_num)}
+
+\CommentTok{\# Exibir tabela}
+\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  contas\_pagar\_2024 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(mes, total\_pagar),}
+  \AttributeTok{caption =} \StringTok{"Contas a Pagar por Mês {-} 2024"}\NormalTok{,}
+  \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Mês"}\NormalTok{, }\StringTok{"Total a Pagar (R$)"}\NormalTok{),}
+  \AttributeTok{format.args =} \FunctionTok{list}\NormalTok{(}\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{)}
+\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{full\_width =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{bootstrap\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hover"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[t]{lr}
+\caption{\label{tab:contas_pagar}Contas a Pagar por Mês - 2024}\\
+\toprule
+Mês & Total a Pagar (R\$)\\
+\midrule
+jan & 1.568.811\\
+fev & 1.600.174\\
+mar & 1.808.124\\
+abr & 1.980.194\\
+mai & 2.263.597\\
+\addlinespace
+jun & 2.245.168\\
+jul & 2.322.710\\
+ago & 2.188.915\\
+set & 2.702.450\\
+out & 3.096.013\\
+\addlinespace
+nov & 1.799.165\\
+dez & 10.095.944\\
+\bottomrule
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Exibir gráfico}
+\FunctionTok{ggplot}\NormalTok{(contas\_pagar\_2024, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes, }\AttributeTok{y =}\NormalTok{ total\_pagar)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"firebrick"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{format}\NormalTok{(total\_pagar, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{0}\NormalTok{)),}
+    \AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{,}
+    \AttributeTok{size =} \DecValTok{3}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}
+    \AttributeTok{labels =} \FunctionTok{label\_number}\NormalTok{(}\AttributeTok{prefix =} \StringTok{"R$ "}\NormalTok{, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Contas a Pagar por Mês {-} 2024"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Mês"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Total a Pagar (R$)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{13}\NormalTok{),}
+    \AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{angle =} \DecValTok{0}\NormalTok{, }\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Analise_Financeira_2024_files/figure-latex/contas_pagar-1.pdf}}
+
+\subsection{4.5 Contas a Receber (Objetivo Específico
+2)}\label{contas-a-receber-objetivo-especuxedfico-2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Filtrar contas a receber 2024}
+\NormalTok{contas\_receber\_2024 }\OtherTok{\textless{}{-}}\NormalTok{ lancamento\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(tipo\_conta }\SpecialCharTok{==} \StringTok{"C"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{mes\_num =} \FunctionTok{month}\NormalTok{(data\_lancamento),}
+    \AttributeTok{mes =} \FunctionTok{month}\NormalTok{(data\_lancamento, }\AttributeTok{label =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{abbr =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(mes\_num, mes) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{total\_receber =} \FunctionTok{sum}\NormalTok{(valor, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(mes\_num)}
+
+\CommentTok{\# Exibir tabela}
+\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  contas\_receber\_2024 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(mes, total\_receber),}
+  \AttributeTok{caption =} \StringTok{"Contas a Receber por Mês {-} 2024"}\NormalTok{,}
+  \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Mês"}\NormalTok{, }\StringTok{"Total a Receber (R$)"}\NormalTok{),}
+  \AttributeTok{format.args =} \FunctionTok{list}\NormalTok{(}\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{)}
+\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{full\_width =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{bootstrap\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hover"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[t]{lr}
+\caption{\label{tab:contas_receber}Contas a Receber por Mês - 2024}\\
+\toprule
+Mês & Total a Receber (R\$)\\
+\midrule
+jan & 2.622.579\\
+fev & 2.590.221\\
+mar & 2.770.236\\
+abr & 3.049.675\\
+mai & 3.591.086\\
+\addlinespace
+jun & 3.304.975\\
+jul & 3.464.670\\
+ago & 3.273.771\\
+set & 3.486.991\\
+out & 4.045.014\\
+\addlinespace
+nov & 3.083.008\\
+dez & 4.503.621\\
+\bottomrule
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Exibir gráfico}
+\FunctionTok{ggplot}\NormalTok{(contas\_receber\_2024, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes, }\AttributeTok{y =}\NormalTok{ total\_receber)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"darkgreen"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{format}\NormalTok{(total\_receber, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{0}\NormalTok{)),}
+    \AttributeTok{vjust =} \SpecialCharTok{{-}}\FloatTok{0.5}\NormalTok{,}
+    \AttributeTok{size =} \DecValTok{3}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}
+    \AttributeTok{labels =} \FunctionTok{label\_number}\NormalTok{(}\AttributeTok{prefix =} \StringTok{"R$ "}\NormalTok{, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Contas a Receber por Mês {-} 2024"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Mês"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Total a Receber (R$)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{13}\NormalTok{),}
+    \AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{angle =} \DecValTok{0}\NormalTok{, }\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Analise_Financeira_2024_files/figure-latex/contas_receber-1.pdf}}
+
+\subsection{4.6 Fluxo de Caixa (Objetivo Específico
+3)}\label{fluxo-de-caixa-objetivo-especuxedfico-3}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Criar dataframe base com todos os 12 meses}
+\NormalTok{meses\_completos }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}
+  \AttributeTok{mes\_num =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{12}\NormalTok{,}
+  \AttributeTok{mes =} \FunctionTok{factor}\NormalTok{(}
+    \FunctionTok{c}\NormalTok{(}\StringTok{"jan"}\NormalTok{, }\StringTok{"fev"}\NormalTok{, }\StringTok{"mar"}\NormalTok{, }\StringTok{"abr"}\NormalTok{, }\StringTok{"mai"}\NormalTok{, }\StringTok{"jun"}\NormalTok{,}
+      \StringTok{"jul"}\NormalTok{, }\StringTok{"ago"}\NormalTok{, }\StringTok{"set"}\NormalTok{, }\StringTok{"out"}\NormalTok{, }\StringTok{"nov"}\NormalTok{, }\StringTok{"dez"}\NormalTok{),}
+    \AttributeTok{levels =} \FunctionTok{c}\NormalTok{(}\StringTok{"jan"}\NormalTok{, }\StringTok{"fev"}\NormalTok{, }\StringTok{"mar"}\NormalTok{, }\StringTok{"abr"}\NormalTok{, }\StringTok{"mai"}\NormalTok{, }\StringTok{"jun"}\NormalTok{,}
+               \StringTok{"jul"}\NormalTok{, }\StringTok{"ago"}\NormalTok{, }\StringTok{"set"}\NormalTok{, }\StringTok{"out"}\NormalTok{, }\StringTok{"nov"}\NormalTok{, }\StringTok{"dez"}\NormalTok{)}
+\NormalTok{  )}
+\NormalTok{)}
+
+\CommentTok{\# Juntar receitas e despesas}
+\NormalTok{fluxo\_2024 }\OtherTok{\textless{}{-}}\NormalTok{ meses\_completos }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{left\_join}\NormalTok{(}
+\NormalTok{    contas\_receber\_2024 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(mes\_num, total\_receber),}
+    \AttributeTok{by =} \StringTok{"mes\_num"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{left\_join}\NormalTok{(}
+\NormalTok{    contas\_pagar\_2024 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(mes\_num, total\_pagar),}
+    \AttributeTok{by =} \StringTok{"mes\_num"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{total\_receber =} \FunctionTok{replace\_na}\NormalTok{(total\_receber, }\DecValTok{0}\NormalTok{),}
+    \AttributeTok{total\_pagar   =} \FunctionTok{replace\_na}\NormalTok{(total\_pagar, }\DecValTok{0}\NormalTok{),}
+    \AttributeTok{saldo         =}\NormalTok{ total\_receber }\SpecialCharTok{{-}}\NormalTok{ total\_pagar,}
+    \AttributeTok{saldo\_acumulado =} \FunctionTok{cumsum}\NormalTok{(saldo)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(mes, total\_receber, total\_pagar, saldo, saldo\_acumulado)}
+
+\CommentTok{\# Exibir tabela}
+\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  fluxo\_2024,}
+  \AttributeTok{caption =} \StringTok{"Fluxo de Caixa Calculado Automaticamente {-} 2024"}\NormalTok{,}
+  \AttributeTok{col.names =} \FunctionTok{c}\NormalTok{(}\StringTok{"Mês"}\NormalTok{, }\StringTok{"Receitas (R$)"}\NormalTok{, }\StringTok{"Despesas (R$)"}\NormalTok{, }\StringTok{"Saldo Mensal (R$)"}\NormalTok{, }\StringTok{"Saldo Acumulado (R$)"}\NormalTok{),}
+  \AttributeTok{format.args =} \FunctionTok{list}\NormalTok{(}\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{)}
+\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+
+    \FunctionTok{kable\_styling}\NormalTok{(}
+    \AttributeTok{full\_width =} \ConstantTok{FALSE}\NormalTok{, }
+    \AttributeTok{bootstrap\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hover"}\NormalTok{, }\StringTok{"condensed"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{row\_spec}\NormalTok{(}\FunctionTok{which}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{saldo }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{), }\AttributeTok{bold =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{, }\AttributeTok{background =} \StringTok{"\#EF5350"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{row\_spec}\NormalTok{(}\FunctionTok{which}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{saldo\_acumulado }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{), }\AttributeTok{bold =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{, }\AttributeTok{background =} \StringTok{"\#D32F2F"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[t]{lrrrr}
+\caption{\label{tab:fluxo_caixa}Fluxo de Caixa Calculado Automaticamente - 2024}\\
+\toprule
+Mês & Receitas (R\$) & Despesas (R\$) & Saldo Mensal (R\$) & Saldo Acumulado (R\$)\\
+\midrule
+jan & 2.622.579,18 & 1.568.811,26 & 1.053.767,92 & 1.053.767,92\\
+fev & 2.590.221,41 & 1.600.174,06 & 990.047,35 & 2.043.815,27\\
+mar & 2.770.235,63 & 1.808.123,68 & 962.111,95 & 3.005.927,22\\
+abr & 3.049.675,31 & 1.980.194,24 & 1.069.481,07 & 4.075.408,29\\
+mai & 3.591.085,86 & 2.263.596,66 & 1.327.489,20 & 5.402.897,49\\
+\addlinespace
+jun & 3.304.975,32 & 2.245.167,71 & 1.059.807,61 & 6.462.705,10\\
+jul & 3.464.670,30 & 2.322.710,39 & 1.141.959,91 & 7.604.665,01\\
+ago & 3.273.770,58 & 2.188.915,42 & 1.084.855,16 & 8.689.520,17\\
+set & 3.486.990,80 & 2.702.450,45 & 784.540,35 & 9.474.060,52\\
+out & 4.045.014,46 & 3.096.012,95 & 949.001,51 & 10.423.062,03\\
+\addlinespace
+nov & 3.083.007,91 & 1.799.165,07 & 1.283.842,84 & 11.706.904,87\\
+\cellcolor[HTML]{EF5350}{\textcolor{white}{\textbf{dez}}} & \cellcolor[HTML]{EF5350}{\textcolor{white}{\textbf{4.503.621,15}}} & \cellcolor[HTML]{EF5350}{\textcolor{white}{\textbf{10.095.943,68}}} & \cellcolor[HTML]{EF5350}{\textcolor{white}{\textbf{-5.592.322,53}}} & \cellcolor[HTML]{EF5350}{\textcolor{white}{\textbf{6.114.582,34}}}\\
+\bottomrule
+\end{longtable}
+
+\subsection{4.7 Viabilidade de Liquidação Financeira (Objetivo
+Específico
+4)}\label{viabilidade-de-liquidauxe7uxe3o-financeira-objetivo-especuxedfico-4}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{min\_saldo   }\OtherTok{\textless{}{-}} \FunctionTok{min}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{saldo\_acumulado)}
+\NormalTok{max\_saldo   }\OtherTok{\textless{}{-}} \FunctionTok{max}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{saldo\_acumulado)}
+\NormalTok{saldo\_final }\OtherTok{\textless{}{-}} \FunctionTok{tail}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{saldo\_acumulado, }\DecValTok{1}\NormalTok{)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"╔════════════════════════════════════════════════════════════╗}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ╔════════════════════════════════════════════════════════════╗
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"║     ANÁLISE DE VIABILIDADE FINANCEIRA {-} 2024              ║}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ║     ANÁLISE DE VIABILIDADE FINANCEIRA - 2024              ║
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"╚════════════════════════════════════════════════════════════╝}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ╚════════════════════════════════════════════════════════════╝
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (min\_saldo }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"⚠️  ALERTA: A empresa em algum momento fica com caixa NEGATIVO.}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   📉 Menor saldo acumulado: R$"}\NormalTok{,}
+      \FunctionTok{format}\NormalTok{(min\_saldo, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+
+\NormalTok{  mes\_critico }\OtherTok{\textless{}{-}}\NormalTok{ fluxo\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{filter}\NormalTok{(saldo\_acumulado }\SpecialCharTok{==}\NormalTok{ min\_saldo) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{pull}\NormalTok{(mes)}
+
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   📅 Mês crítico:"}\NormalTok{, }\FunctionTok{as.character}\NormalTok{(mes\_critico), }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   ⚡ RECOMENDAÇÃO: Necessário buscar capital de giro ou}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"      renegociar prazos de pagamento para este período.}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"✅ POSITIVO: A empresa mantém caixa POSITIVO durante todo o ano.}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ✅ POSITIVO: A empresa mantém caixa POSITIVO durante todo o ano.
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"📊 Resumo do Fluxo de Caixa:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 📊 Resumo do Fluxo de Caixa:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Maior saldo acumulado: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(max\_saldo, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Maior saldo acumulado: R$ 11.706.904,87
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Menor saldo acumulado: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(min\_saldo, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Menor saldo acumulado: R$ 1.053.767,92
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Saldo final (dezembro): R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(saldo\_final, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Saldo final (dezembro): R$ 6.114.582,34
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Totais anuais}
+\NormalTok{total\_receitas\_ano }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{total\_receber)}
+\NormalTok{total\_despesas\_ano }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{total\_pagar)}
+\NormalTok{resultado\_ano      }\OtherTok{\textless{}{-}}\NormalTok{ total\_receitas\_ano }\SpecialCharTok{{-}}\NormalTok{ total\_despesas\_ano}
+\NormalTok{margem             }\OtherTok{\textless{}{-}}\NormalTok{ (resultado\_ano }\SpecialCharTok{/}\NormalTok{ total\_receitas\_ano) }\SpecialCharTok{*} \DecValTok{100}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"💰 Totais Anuais:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 💰 Totais Anuais:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Total de Receitas: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(total\_receitas\_ano, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Total de Receitas: R$ 39.785.847,91
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Total de Despesas: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(total\_despesas\_ano, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Total de Despesas: R$ 33.671.265,57
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Resultado do Ano: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(resultado\_ano, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Resultado do Ano: R$ 6.114.582,34
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"📈 Margem Líquida: "}\NormalTok{, }\FunctionTok{round}\NormalTok{(margem, }\DecValTok{2}\NormalTok{), }\StringTok{"\%}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 📈 Margem Líquida:  15.37 %
+\end{verbatim}
+
+\subsection{4.8 Gráfico Integrado -- Fluxo de Caixa e
+Viabilidade}\label{gruxe1fico-integrado-fluxo-de-caixa-e-viabilidade}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fluxo\_long }\OtherTok{\textless{}{-}}\NormalTok{ fluxo\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(mes, total\_receber, total\_pagar, saldo\_acumulado) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_longer}\NormalTok{(}
+    \AttributeTok{cols =} \FunctionTok{c}\NormalTok{(total\_receber, total\_pagar),}
+    \AttributeTok{names\_to =} \StringTok{"tipo"}\NormalTok{,}
+    \AttributeTok{values\_to =} \StringTok{"valor"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{tipo\_label =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      tipo }\SpecialCharTok{==} \StringTok{"total\_receber"} \SpecialCharTok{\textasciitilde{}} \StringTok{"Receita"}\NormalTok{,}
+\NormalTok{      tipo }\SpecialCharTok{==} \StringTok{"total\_pagar"}   \SpecialCharTok{\textasciitilde{}} \StringTok{"Despesa"}
+\NormalTok{    ),}
+    \AttributeTok{valor\_abs =} \FunctionTok{abs}\NormalTok{(valor)}
+\NormalTok{  )}
+
+\FunctionTok{ggplot}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}
+    \AttributeTok{data =}\NormalTok{ fluxo\_long,}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes, }\AttributeTok{y =}\NormalTok{ valor\_abs, }\AttributeTok{fill =}\NormalTok{ tipo\_label),}
+    \AttributeTok{position =} \FunctionTok{position\_dodge}\NormalTok{(}\AttributeTok{width =} \FloatTok{0.8}\NormalTok{),}
+    \AttributeTok{width =} \FloatTok{0.7}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}
+    \AttributeTok{data =}\NormalTok{ fluxo\_2024,}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes, }\AttributeTok{y =}\NormalTok{ saldo\_acumulado, }\AttributeTok{group =} \DecValTok{1}\NormalTok{, }\AttributeTok{color =} \StringTok{"Saldo Acumulado"}\NormalTok{),}
+    \AttributeTok{linewidth =} \FloatTok{1.3}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}
+    \AttributeTok{data =}\NormalTok{ fluxo\_2024,}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes, }\AttributeTok{y =}\NormalTok{ saldo\_acumulado, }\AttributeTok{color =} \StringTok{"Saldo Acumulado"}\NormalTok{),}
+    \AttributeTok{size =} \DecValTok{3}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}
+    \AttributeTok{data =}\NormalTok{ fluxo\_2024,}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ mes, }\AttributeTok{y =}\NormalTok{ saldo\_acumulado, }
+        \AttributeTok{label =} \FunctionTok{format}\NormalTok{(}\FunctionTok{round}\NormalTok{(saldo\_acumulado, }\DecValTok{0}\NormalTok{), }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{)),}
+    \AttributeTok{vjust =} \SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\AttributeTok{size =} \DecValTok{3}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{, }\AttributeTok{fontface =} \StringTok{"bold"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}
+    \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"Receita"} \OtherTok{=} \StringTok{"\#66BB6A"}\NormalTok{, }\StringTok{"Despesa"} \OtherTok{=} \StringTok{"\#EF5350"}\NormalTok{),}
+    \AttributeTok{name =} \StringTok{""}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_color\_manual}\NormalTok{(}
+    \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"Saldo Acumulado"} \OtherTok{=} \StringTok{"black"}\NormalTok{),}
+    \AttributeTok{name =} \StringTok{""}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}
+    \AttributeTok{labels =} \FunctionTok{label\_number}\NormalTok{(}\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{),}
+    \AttributeTok{expand =} \FunctionTok{expansion}\NormalTok{(}\AttributeTok{mult =} \FunctionTok{c}\NormalTok{(}\FloatTok{0.1}\NormalTok{, }\FloatTok{0.15}\NormalTok{))}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{geom\_hline}\NormalTok{(}\AttributeTok{yintercept =} \DecValTok{0}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"solid"}\NormalTok{, }\AttributeTok{color =} \StringTok{"black"}\NormalTok{, }\AttributeTok{linewidth =} \FloatTok{0.4}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Fluxo de Caixa e Viabilidade Financeira {-} 2024"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Receitas, Despesas e Evolução do Saldo Acumulado"}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Valores (R$)"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{(}\AttributeTok{base\_size =} \DecValTok{11}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \DecValTok{0}\NormalTok{, }\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{14}\NormalTok{, }\AttributeTok{margin =} \FunctionTok{margin}\NormalTok{(}\AttributeTok{b =} \DecValTok{5}\NormalTok{)),}
+    \AttributeTok{plot.subtitle =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust =} \DecValTok{0}\NormalTok{, }\AttributeTok{size =} \DecValTok{11}\NormalTok{, }\AttributeTok{color =} \StringTok{"gray40"}\NormalTok{, }\AttributeTok{margin =} \FunctionTok{margin}\NormalTok{(}\AttributeTok{b =} \DecValTok{15}\NormalTok{)),}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}\NormalTok{,}
+    \AttributeTok{legend.direction =} \StringTok{"horizontal"}\NormalTok{,}
+    \AttributeTok{legend.text =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{10}\NormalTok{),}
+    \AttributeTok{panel.grid.major.x =} \FunctionTok{element\_blank}\NormalTok{(),}
+    \AttributeTok{panel.grid.minor =} \FunctionTok{element\_blank}\NormalTok{(),}
+    \AttributeTok{panel.grid.major.y =} \FunctionTok{element\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"gray85"}\NormalTok{, }\AttributeTok{linewidth =} \FloatTok{0.3}\NormalTok{),}
+    \AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{angle =} \DecValTok{0}\NormalTok{, }\AttributeTok{hjust =} \FloatTok{0.5}\NormalTok{, }\AttributeTok{size =} \DecValTok{10}\NormalTok{),}
+    \AttributeTok{axis.text.y =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{size =} \DecValTok{9}\NormalTok{)}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Analise_Financeira_2024_files/figure-latex/grafico_integrado-1.pdf}}
+
+\subsection{4.9 Análise Complementar por
+Trimestre}\label{anuxe1lise-complementar-por-trimestre}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fluxo\_trimestral }\OtherTok{\textless{}{-}}\NormalTok{ lancamento\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{trimestre =} \FunctionTok{paste0}\NormalTok{(}\StringTok{"T"}\NormalTok{, }\FunctionTok{quarter}\NormalTok{(data\_lancamento))}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(trimestre, tipo\_conta) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{total =} \FunctionTok{sum}\NormalTok{(valor, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_wider}\NormalTok{(}
+    \AttributeTok{names\_from =}\NormalTok{ tipo\_conta,}
+    \AttributeTok{values\_from =}\NormalTok{ total,}
+    \AttributeTok{values\_fill =} \DecValTok{0}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{rename}\NormalTok{(}
+    \AttributeTok{Receitas =}\NormalTok{ C,}
+    \AttributeTok{Despesas =}\NormalTok{ D}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Saldo =}\NormalTok{ Receitas }\SpecialCharTok{{-}}\NormalTok{ Despesas}
+\NormalTok{  )}
+
+\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  fluxo\_trimestral,}
+  \AttributeTok{caption =} \StringTok{"Análise Trimestral {-} 2024"}\NormalTok{,}
+  \AttributeTok{format.args =} \FunctionTok{list}\NormalTok{(}\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{)}
+\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{kable\_styling}\NormalTok{(}\AttributeTok{full\_width =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{bootstrap\_options =} \FunctionTok{c}\NormalTok{(}\StringTok{"striped"}\NormalTok{, }\StringTok{"hover"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[t]{lrrr}
+\caption{\label{tab:analise_trimestral}Análise Trimestral - 2024}\\
+\toprule
+trimestre & Receitas & Despesas & Saldo\\
+\midrule
+T1 & 7.983.036,22 & 4.977.109,00 & 3.005.927,22\\
+T2 & 9.945.736,49 & 6.488.958,61 & 3.456.777,88\\
+T3 & 10.225.431,68 & 7.214.076,26 & 3.011.355,42\\
+T4 & 11.631.643,52 & 14.991.121,70 & -3.359.478,18\\
+\bottomrule
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fluxo\_trimestral }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pivot\_longer}\NormalTok{(}
+    \AttributeTok{cols =} \FunctionTok{c}\NormalTok{(Receitas, Despesas),}
+    \AttributeTok{names\_to =} \StringTok{"tipo"}\NormalTok{,}
+    \AttributeTok{values\_to =} \StringTok{"valor"}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ trimestre, }\AttributeTok{y =}\NormalTok{ valor, }\AttributeTok{fill =}\NormalTok{ tipo)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{position =} \StringTok{"dodge"}\NormalTok{, }\AttributeTok{width =} \FloatTok{0.7}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}
+    \AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"Receitas"} \OtherTok{=} \StringTok{"\#66BB6A"}\NormalTok{, }\StringTok{"Despesas"} \OtherTok{=} \StringTok{"\#EF5350"}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{scale\_y\_continuous}\NormalTok{(}
+    \AttributeTok{labels =} \FunctionTok{label\_number}\NormalTok{(}\AttributeTok{prefix =} \StringTok{"R$ "}\NormalTok{, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{)}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Análise Trimestral {-} 2024"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Trimestre"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Valor (R$)"}\NormalTok{,}
+    \AttributeTok{fill =} \StringTok{""}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}
+    \AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{face =} \StringTok{"bold"}\NormalTok{, }\AttributeTok{size =} \DecValTok{13}\NormalTok{),}
+    \AttributeTok{legend.position =} \StringTok{"bottom"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Analise_Financeira_2024_files/figure-latex/analise_trimestral-1.pdf}}
+
+\subsection{4.10 Conclusões e
+Recomendações}\label{conclusuxf5es-e-recomendauxe7uxf5es}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"╔════════════════════════════════════════════════════════════╗}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ╔════════════════════════════════════════════════════════════╗
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"║                CONCLUSÕES E RECOMENDAÇÕES                  ║}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ║                CONCLUSÕES E RECOMENDAÇÕES                  ║
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"╚════════════════════════════════════════════════════════════╝}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ╚════════════════════════════════════════════════════════════╝
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{meses\_negativos }\OtherTok{\textless{}{-}}\NormalTok{ fluxo\_2024 }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(saldo }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{pull}\NormalTok{(mes)}
+
+\ControlFlowTok{if}\NormalTok{ (}\FunctionTok{length}\NormalTok{(meses\_negativos) }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"⚠️  Meses com fluxo de caixa líquido mensal negativo:"}\NormalTok{, }\FunctionTok{paste}\NormalTok{(meses\_negativos, }\AttributeTok{collapse =} \StringTok{", "}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## ⚠️  Meses com fluxo de caixa líquido mensal negativo: dez
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{media\_receitas }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{total\_receber)}
+\NormalTok{media\_despesas }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(fluxo\_2024}\SpecialCharTok{$}\NormalTok{total\_pagar)}
+
+\FunctionTok{cat}\NormalTok{(}\StringTok{"📊 Médias Mensais:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 📊 Médias Mensais:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Receita média mensal: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(media\_receitas, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Receita média mensal: R$ 3.315.487,33
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Despesa média mensal: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(media\_despesas, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Despesa média mensal: R$ 2.805.938,80
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"   • Saldo médio mensal: R$"}\NormalTok{, }
+    \FunctionTok{format}\NormalTok{(media\_receitas }\SpecialCharTok{{-}}\NormalTok{ media\_despesas, }\AttributeTok{big.mark =} \StringTok{"."}\NormalTok{, }\AttributeTok{decimal.mark =} \StringTok{","}\NormalTok{, }\AttributeTok{nsmall =} \DecValTok{2}\NormalTok{), }\StringTok{"}\SpecialCharTok{\textbackslash{}n\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    • Saldo médio mensal: R$ 509.548,53
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cat}\NormalTok{(}\StringTok{"💡 Recomendações:}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 💡 Recomendações:
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if}\NormalTok{ (min\_saldo }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{) \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   1. Estabelecer reserva de emergência para cobrir períodos críticos.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   2. Renegociar prazos de pagamento com fornecedores.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   3. Planejar antecipação de recebíveis nos meses mais críticos.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\} }\ControlFlowTok{else}\NormalTok{ \{}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   1. Manter a disciplina financeira atual.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   2. Avaliar investimentos para o excedente de caixa.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+  \FunctionTok{cat}\NormalTok{(}\StringTok{"   3. Explorar oportunidades de expansão com base na folga de caixa.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    1. Manter a disciplina financeira atual.
+##    2. Avaliar investimentos para o excedente de caixa.
+##    3. Explorar oportunidades de expansão com base na folga de caixa.
+\end{verbatim}
+
+\section{5. Conclusão e Considerações
+Finais}\label{conclusuxe3o-e-considerauxe7uxf5es-finais}
+
+Do ponto de vista dos objetivos propostos, o estudo permitiu:
+
+\begin{itemize}
+\tightlist
+\item
+  Identificar o comportamento das contas a pagar e das contas a receber
+  ao longo de 2024, evidenciando meses com maiores concentrações de
+  desembolsos e recebimentos;
+\item
+  Construir o fluxo de caixa mensal e o saldo acumulado, possibilitando
+  acompanhar a trajetória financeira e a sazonalidade das movimentações;
+\item
+  Avaliar a viabilidade de liquidação financeira, por meio da observação
+  do saldo acumulado, da identificação de meses críticos e do cálculo do
+  resultado anual;
+\item
+  Derivar indicadores sintéticos, como resultado do ano e margem
+  líquida, que fornecem uma visão consolidada da performance financeira.
+\end{itemize}
+
+\end{document}
